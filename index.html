@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCxStore - Instant Valorant Points</title>
+    <link rel="icon" href="logo.png" type="image/png">
+
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative">
+
+    <!-- Video Background -->
+    <div id="video-bg">
+        <div class="video-overlay"></div>
+        <video poster="https://placehold.co/1920x1080/0F1923/FD4556?text=GCxStore" autoplay muted loop>
+            <!-- This path assumes the video file is in the same folder as this HTML file -->
+            <source src="12960755_3840_2160_25fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white">GCx<span class="gradient-text">Store</span></a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#products" class="text-gray-300 hover:text-white transition">Products</a>
+                <a href="#how-it-works" class="text-gray-300 hover:text-white transition">How It Works</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900/80 backdrop-blur-sm">
+            <a href="#products" class="block py-2 px-6 text-white hover:bg-red-600">Products</a>
+            <a href="#how-it-works" class="block py-2 px-6 text-white hover:bg-red-600">How It Works</a>
+            <a href="#contact" class="block py-2 px-6 text-white hover:bg-red-600">Contact</a>
+        </div>
+    </header>
+
+    <main class="pt-24 relative z-10">
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 text-center py-20 md:py-32">
+            <!-- MODIFIED: h1 is split into static and animated parts -->
+            <h1 class="hero-heading text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                Instantly Power Up <span id="hero-text-animated"></span>
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                Securely purchase Valorant Points via instant Riot Gift Card codes. Get back in the game without the wait.
+            </p>
+            <div class="mt-10">
+                <a href="#products" class="px-10 py-4 rounded-lg text-white font-bold text-lg gradient-button">
+                    View Packages
+                </a>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="container mx-auto px-6 py-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">Choose Your Package</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product Card 1 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">475 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="350">₹350</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('475 VP Gift Card', 350)">Buy Now</button>
+                </div>
+                <!-- Product Card 2 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300 border-2 border-red-500 shadow-lg shadow-red-500/20">
+                     <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">POPULAR</span>
+                    <h3 class="text-2xl font-bold text-white">950 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="649">₹649</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('950 VP Gift Card', 649)">Buy Now</button>
+                </div>
+                <!-- Product Card 3 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">1900 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="1249">₹1249</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('1900 VP Gift Card', 1249)">Buy Now</button>
+                </div>
+                <!-- Product Card 4 -->
+                <div class="glass-card rounded-xl p-6 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <h3 class="text-2xl font-bold text-white">2850 VP</h3>
+                    <p class="gradient-text font-semibold mt-2">Riot Gift Card</p>
+                    <div class="my-6 text-4xl font-extrabold text-white" data-price="1899">₹1899</div>
+                    <button class="w-full py-3 rounded-lg text-white font-semibold gradient-button" onclick="openConfirmationModal('2850 VP Gift Card', 1899)">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- How to Redeem Section -->
+            <div class="mt-20 text-center">
+                <h3 class="text-2xl md:text-3xl font-bold text-white mb-8">How to Redeem Your <span class="gradient-text">Riot Gift Card</span></h3>
+                <ol class="max-w-2xl mx-auto space-y-4 text-gray-300 text-left list-decimal list-inside">
+                    <li>Log in to the VALORANT game client.</li>
+                    <li>Click on the VALORANT Points icon located to the right of the Store tab.</li>
+                    <li>Select the <b class="text-white">Prepaid Cards & Codes</b> payment method.</li>
+                    <li>Enter the code you received from us in the chat.</li>
+                    <li>Press the "Submit" button to complete the transaction. Your points will be added to your account!</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="container mx-auto px-6 py-20">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-16">
+                Get Your Code in <span class="gradient-text">3 Easy Steps</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="shopping-cart" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Select Package</h3>
+                    <p class="text-gray-400">Choose the Valorant Point gift card you need from our selection.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="send" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Finalize on Telegram</h3>
+                    <p class="text-gray-400">Confirm your order and get redirected to Telegram to finalize the purchase with us directly.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center mb-4">
+                        <i data-feather="zap" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Instant Code Delivery</h3>
+                    <p class="text-gray-400">Once payment is confirmed in chat, we'll send the Riot Gift Card code to you instantly.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900/50 mt-20 relative z-10">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <!-- Column 1: About Note -->
+                <div class="md:col-span-1">
+                    <h3 class="text-lg font-semibold text-white">About GCxStore</h3>
+                    <p class="mt-4 text-gray-400 text-sm">
+                        We are dedicated to providing the fastest and most secure way to top up your Valorant Points. Get back in the game with the skins you want, instantly.
+                    </p>
+                </div>
+
+                <!-- Column 2: Product Details (Placeholder) -->
+                 <div>
+                    <h3 class="text-lg font-semibold text-white">Our Products</h3>
+                    <ul class="mt-4 space-y-2 text-gray-400 text-sm">
+                        <li><a href="#products" class="hover:text-white">475 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">950 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">1900 VP Gift Card</a></li>
+                        <li><a href="#products" class="hover:text-white">2850 VP Gift Card</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Contact Details -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Contact Us</h3>
+                    <ul class="mt-4 space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="w-4 h-4 mr-3"></i>
+                            <a href="mailto:storegcx09@gmail.com" class="hover:text-white transition-colors">storegcx09@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="send" class="w-4 h-4 mr-3"></i>
+                            <a href="https://t.me/GUPPI1233" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@GUPPI1233</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="message-circle" class="w-4 h-4 mr-3"></i>
+                            <a href="https://wa.me/9199051630" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">+91 99051 630</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+                <p>&copy; 2025 GCxStore. All rights reserved.</p>
+                <p class="text-xs mt-2">GCxStore is not affiliated with or endorsed by Riot Games.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Modals -->
+    <!-- Purchase Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('confirmationModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white text-center">Confirm Your Purchase</h2>
+            <div class="mt-6 text-center">
+                <p class="text-lg text-gray-300">You are purchasing:</p>
+                <h3 id="modal-product-name" class="text-2xl font-bold gradient-text mt-2"></h3>
+            </div>
+            <div class="mt-6 flex items-center justify-center space-x-4">
+                <button onclick="updateQuantity(-1)" class="w-10 h-10 rounded-full gradient-button text-white font-bold text-xl">-</button>
+                <input id="quantity-input" type="number" value="1" min="1" class="w-20 text-center p-2 rounded-lg bg-gray-800 border border-gray-700 text-white">
+                <button onclick="updateQuantity(1)" class="w-10 h-10 rounded-full gradient-button text-white font-bold text-xl">+</button>
+            </div>
+            <div class="mt-6 text-center">
+                <p class="text-lg text-gray-300">Total Price:</p>
+                <h3 id="modal-total-price" class="text-3xl font-extrabold text-white mt-2"></h3>
+            </div>
+             <button onclick="handleProceedToTelegram()" class="w-full py-3 mt-8 rounded-lg text-white font-semibold gradient-button flex items-center justify-center space-x-2">
+                <span>Finalize on Telegram</span>
+                <i data-feather="arrow-right"></i>
+             </button>
+        </div>
+    </div>
+
+    <!-- Payment Instruction Modal -->
+    <div id="paymentInstructionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm" onclick="closeModal('paymentInstructionModal')">
+        <div class="glass-card rounded-xl w-11/12 max-w-md p-8 text-center" onclick="event.stopPropagation()">
+            <h2 class="text-2xl font-bold text-white">Action Required</h2>
+            <div class="w-20 h-20 rounded-full gradient-button flex items-center justify-center my-6 mx-auto">
+                <i data-feather="send" class="w-10 h-10 text-white"></i>
+            </div>
+            <p class="text-gray-300">You have been redirected to Telegram.</p>
+            <p class="mt-2 text-gray-300">Please send the pre-filled message to finalize your order. You will receive a <b class="text-white">Riot Gift Card code</b> in the chat after payment is confirmed.</p>
+            <button onclick="closeModal('paymentInstructionModal')" class="w-full py-3 mt-8 rounded-lg text-white font-semibold gradient-button">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Your JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Custom styles to match the theme */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0F1923; /* Valorant Dark Blue/Black */
+    color: #ECE8E1; /* Valorant Off-White */
+    overflow-x: hidden;
+}
+
+/* Add 3D text shadow to main headings */
+h1, h2 {
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* Video Background Styles */
+#video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+#video-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(40%);
+}
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Simple dark overlay for readability */
+    background-color: rgba(15, 25, 35, 0.7); 
+    z-index: -1;
+}
+
+
+
+/* Custom gradient for buttons and highlights */
+.gradient-button {
+    background-color: #FD4556; /* Valorant Red */
+    transition: all 0.3s ease;
+}
+.gradient-button:hover {
+    box-shadow: 0 0 20px #FD455680;
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+/* Custom gradient for text */
+.gradient-text {
+    color: #FD4556; /* Valorant Red */
+}
+
+/* Glassmorphism effect for cards */
+.glass-card {
+    background: rgba(15, 25, 35, 0.6); /* Semi-transparent dark bg */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(253, 69, 86, 0.2);
+}
